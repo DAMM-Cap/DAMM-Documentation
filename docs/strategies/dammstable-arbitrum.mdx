@@ -10,7 +10,7 @@ import {DepositNotice} from '@site/src/components/Obsidian';
 
 # DAMMstable
 
-Strategy vault software for a market-neutral USD strategy. The client deploys and runs it from their own wallet. DAMM provides the technology; the client decides. It combines DAMM's market-making models with diversified strategies on battle-tested DeFi protocols.
+Strategy vault software for a market-neutral USD strategy. The vault already exists. It combines DAMM's market-making models with diversified strategies on battle-tested DeFi protocols.
 
 <VaultMeta
   items={[
@@ -40,7 +40,7 @@ The client sets parameters and keeps control. The software can allocate across o
 - **Income sources.** Lending, liquidity provision and fixed-yield strategies.
 - **Protocol filter.** Only blue-chip protocols with enough liquidity, solvency and operational strength. Onchain permission policies ([Zodiac Roles](../strategy-vault-software/zodiac-roles-module.md)) limit every call the software can make.
 - **Diversification.** Exposure is spread across protocols, position types and chains, so no single source of return or risk dominates.
-- **Entry and exit.** Request-based deposits and redemptions. Settlement is asynchronous. This page does not state a liquidity term.
+- **Entry and exit.** Request-based deposits and redemptions. Settlement is asynchronous.
 
 ## Strategy
 
@@ -62,8 +62,6 @@ The software started as a fully algorithmic mandate, which is now one strategy i
 | Structure | Async tokenized vault (ERC-7540) on Lagoon, with Safe smart accounts under Zodiac Roles policies |
 | Deposits and redemptions | Request-based, settled asynchronously |
 | Access | Private: approved addresses only. Email [team@dammcap.finance](mailto:team@dammcap.finance) first |
-
-
 
 ## How to deposit
 

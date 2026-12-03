@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Lagoon Deposit Module
 
-The **Lagoon Deposit Module**, built by [Lagoon Finance](https://docs.lagoon.finance/), is third-party vault software a strategy vault can use to tokenize deposits. It uses [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540), an extension of the [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626) vault standard. DAMM provides the technology; the client decides.
+The **Lagoon Deposit Module**, built by [Lagoon Finance](https://docs.lagoon.finance/), is third-party vault software a strategy vault can use to tokenize deposits. It uses [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540), an extension of the [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626) vault standard.
 
 ERC-4626 defines a standard interface for tokenized vaults. **ERC-7540 adds asynchronous deposits and withdrawals**: a user's request is separate from its settlement. That lets a vault process entries and exits in batches. The result is simpler operations, fairer settlement pricing, and better protection against front-running and mispricing in volatile markets.
 
@@ -23,7 +23,7 @@ Lagoon splits both deposits and withdrawals into two phases: the **request** and
 
 ### 2. Settlement and claim phase
 
-- **Settlement.** An oracle provides the vault's net asset value (NAV). Whoever configures the vault chooses the oracle. It can be a **centralized oracle** or a **decentralized oracle** run by an external network. This page does not name an operator. Settlement frequency is **not fixed** either. Whoever configures the vault decides how often to update NAV and process requests: once a day, several times a day, or even every few minutes, depending on the design. These vaults settle periodically on no fixed schedule, sometimes days to weeks apart; contact team@dammcap.finance for timing.
+- **Settlement.** An oracle provides the vault's net asset value (NAV). Whoever configures the vault chooses the oracle. It can be a **centralized oracle** or a **decentralized oracle** run by an external network. Settlement frequency is **not fixed** either. Whoever configures the vault decides how often to update NAV and process requests: once a day, several times a day, or even every few minutes, depending on the design. These vaults settle periodically on no fixed schedule, sometimes days to weeks apart; contact team@dammcap.finance for timing.
 - **Claiming.** After settlement, users claim their shares (for deposits) or assets (for withdrawals). Until claimed, they are held by the vault contract for you, with no time limit. **Settled shares keep earning yield while they wait to be claimed**, so claiming late costs nothing. Settled withdrawal assets are fixed at the settlement NAV.
 
 ### Why this model
@@ -52,9 +52,11 @@ A vault can be open, or limited to approved addresses. DAMMstable, DAMMeth and D
 
 ## Charges
 
-Lagoon's vault protocol can take a charge when a settlement runs. Any such charge is a software licence fee. This page does not state an amount. The amount belongs in the terms, not here.
+Lagoon's vault protocol can take its own protocol fee when a settlement runs. `protocolFee` in the API samples is Lagoon's field, not a DAMM charge.
 
-Lagoon v0.6 can also take a charge on entry or exit, from shares when a deposit or withdrawal settles. Older v0.5 vaults (DAMMstable, DAMMeth) can only add that through external contracts. This page does not state those amounts either.
+Any DAMM charge is defined in the terms as a software licence fee.
+
+Lagoon v0.6 can also take a charge on entry or exit, from shares when a deposit or withdrawal settles. Older v0.5 vaults (DAMMstable, DAMMeth) can only add that through external contracts.
 
 The vault protocol's field names for those charges stay in the [API samples](../integrations/index.mdx). They are the vault protocol's fields.
 

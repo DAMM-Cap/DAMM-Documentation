@@ -9,7 +9,7 @@ import {DepositNotice, FundGrid, SettlementCycle} from '@site/src/components/Obs
 
 # How to deposit
 
-The strategy vaults are Lagoon vaults. You deposit and redeem through the [Lagoon app](https://app.lagoon.finance/?curator=curator%3Adamm-capital), which lists the vaults. This page explains how the flow works. Each vault has its own step-by-step guide. DAMM provides the technology; the client decides.
+The strategy vaults already exist. Connect your own wallet and use the software; DAMM does not take custody of that wallet. You deposit and redeem through the [Lagoon app](https://app.lagoon.finance/?curator=curator%3Adamm-capital), which lists the vaults. This page explains how the flow works. Each vault has its own step-by-step guide.
 
 <DepositNotice />
 
@@ -42,8 +42,6 @@ In more detail:
 2. **Settlement.** At the next NAV settlement, the vault's net asset value is updated. All pending requests are processed together, at the same NAV. This is what keeps pricing fair for everyone in that settlement.
 3. **You claim your shares.** After settlement, your shares are ready to claim in the Lagoon app.
 
-
-
 ## How a redemption works
 
 Redemptions mirror deposits:
@@ -52,7 +50,7 @@ Redemptions mirror deposits:
 2. **Settlement** runs at the next NAV settlement, and your shares are converted to the vault asset at that NAV.
 3. **You claim your assets** in the Lagoon app.
 
-On DAMMstable and DAMMeth, a redemption request **cannot be cancelled** once sent. This keeps settlement predictable. On DAMMbtc (Lagoon v0.6), a pending redemption request can be cancelled until the next NAV update is posted; after that it is locked in. See each strategy page for the technical terms. This page does not state a liquidity term.
+On DAMMstable and DAMMeth, a redemption request **cannot be cancelled** once sent. This keeps settlement predictable. On DAMMbtc (Lagoon v0.6), a pending redemption request can be cancelled until the next NAV update is posted; after that it is locked in. See each strategy page for the technical terms.
 
 ## Before you start
 

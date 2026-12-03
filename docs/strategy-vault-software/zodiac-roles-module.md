@@ -9,7 +9,7 @@ sidebar_position: 3
 The Zodiac Roles Module lets a Safe's multisig signers hand specific actions to operators without giving them full access. This permission system is a core part of the DAMM Toolkit.
 
 :::note Who builds it
-[Gnosis Guild](https://twitter.com/gnosisguild) develops and maintains the Zodiac Roles Module, not DAMM Capital. DAMM uses this industry-standard tool as part of its strategy-vault software. DAMM provides the technology; the client decides.
+[Gnosis Guild](https://twitter.com/gnosisguild) develops and maintains the Zodiac Roles Module, not DAMM Capital. DAMM uses this industry-standard tool as part of its strategy-vault software.
 :::
 
 ## Overview
@@ -52,7 +52,7 @@ On top of it, DAMM uses its own **DAMM DeFi Kit**, an SDK built on the Zodiac Ro
 - automatic role assignment for operators and bots;
 - streamlined workflows for vault upgrades and strategy changes.
 
-This layered setup gives operators exactly the permissions they need, and lets a client configure vaults at scale. DAMM provides the technology; the client decides.
+This layered setup gives operators exactly the permissions they need, and lets a client configure vaults at scale.
 
 ## Further reading
 

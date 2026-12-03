@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # Permission Helpers
 
-DAMM provides non-custodial protocol-owned liquidity software for Uniswap. The client keeps custody. DAMM provides the technology; the client decides. When **Uniswap V4** launched with new features, the models had to be adapted and integrated with Zodiac.
+DAMM provides non-custodial protocol-owned liquidity software for Uniswap. The client keeps custody. When **Uniswap V4** launched with new features, the models had to be adapted and integrated with Zodiac.
 
 That raised a problem. Uniswap V4 structures its data in a way Zodiac Roles V2 could not handle. To set proper permissions on Uniswap V4 calldata, we needed to verify **nested `abi.encode` structs**. The Zodiac Roles module can't do this, because it requires every logical branch to share the same type structure. For the same reason, the existing Zodiac JS SDK could not solve it.
 

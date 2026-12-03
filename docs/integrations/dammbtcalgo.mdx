@@ -49,7 +49,6 @@ curl -s -X POST https://api.lagoon.finance/query \
   Those names are the vault protocol's fields. Do not read `pricePerShare` as a figure to track as performance.
 - **Charge fields are basis points** (1e4 = 100%). `managementFee` and
   `performanceFee` are the vault protocol's fields. `protocolFee` is too.
-  This page does not state a charge.
 - `weeklyApr.twrrNetApr` = time-weighted net APR; `linearNetApr` = simple.
   Both are already in percent (e.g. `4.99` = 4.99%).
   A `null` APR means insufficient recent settlement data for that window.

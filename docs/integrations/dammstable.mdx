@@ -22,11 +22,11 @@ response shapes shared by the strategy vaults. Field names below are the vault p
     },
     {k: 'chainId', v: '42161 · Arbitrum'},
     {k: 'Asset', v: 'USDT0 (6 decimals)'},
-
     {k: 'Access', v: 'Private (whitelist)'},
     {
       k: 'Vault',
       v: 'Open the vault',
+      href: 'https://app.lagoon.finance/vault/42161/0xe5d6eb448ac5a762c1ebe8cd1692b9cd08025176',
     },
   ]}
 />
@@ -56,7 +56,6 @@ curl -s -X POST https://api.lagoon.finance/query \
   `pricePerShare`, where USDT0 has 6 decimals) plus a convenience `…Usd: Float`.
 - **Charge fields are basis points** (1e4 = 100%). `managementFee`,
   `performanceFee` and `protocolFee` are the vault protocol's fields.
-  This page does not state a charge.
 - `weeklyApr.twrrNetApr` = time-weighted net APR; `linearNetApr` = simple.
   Both are already in percent (e.g. `4.99` = 4.99%).
   A `null` APR means insufficient recent settlement data for that window.

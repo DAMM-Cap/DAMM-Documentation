@@ -3,8 +3,8 @@
  * Counsel copy gate for docs.dammcap.finance.
  * Issue DAMM-Cap/DAMM-Documentation#22.
  *
- * Scans client-visible source (docs, sidebars, docusaurus config, theme
- * components) for fund-manager framing, old URLs, and old image filenames.
+ * Scans client-visible source (docs, src/pages, sidebars, docusaurus config,
+ * theme components) for fund-manager framing, old URLs, and old image filenames.
  * Lagoon field names inside fenced code samples are allowed. The footer
  * disclaimer is allowed to say what DAMM does not do. Redirect `from` paths
  * are required, and are the only place old /funds URLs may appear.
@@ -92,6 +92,7 @@ function isClientCopy(file) {
   const relative = path.relative(root, file);
   return (
     relative.startsWith(`docs${path.sep}`) ||
+    relative.startsWith(path.join('src', 'pages') + path.sep) ||
     relative === 'sidebars.ts' ||
     relative === 'docusaurus.config.ts'
   );
@@ -108,6 +109,16 @@ function stripExternalUrls(text) {
   return text.replace(/https?:\/\/(?!(?:www\.)?dammcap\.finance|docs\.dammcap\.finance)[^\s)]+/g, '');
 }
 
+// Citation titles on third-party links may contain "fund" (Chainalysis,
+// "Stolen Funds"). Drop those titles only for the product-fund-word check.
+// Forbidden phrases such as "DAMM operates funds" and "asset manager" are
+// still matched against the full visible text, including citation titles.
+function stripThirdPartyCitationTitles(text) {
+  return text.replace(
+    /\[([^\]]*)\]\((https?:\/\/(?!(?:www\.)?dammcap\.finance|docs\.dammcap\.finance)[^)\s]*)\)/g,
+    '[]($2)',
+  );
+}
 
 function lineOf(text, index) {
   return text.slice(0, index).split('\n').length;
@@ -124,6 +135,7 @@ const scanFiles = [
   path.join(root, 'sidebars.ts'),
   path.join(root, 'docusaurus.config.ts'),
   ...walk(path.join(root, 'src', 'components')).filter((file) => file.endsWith('.tsx')),
+  ...walk(path.join(root, 'src', 'pages')).filter((file) => /\.(md|mdx|tsx)$/.test(file)),
 ].filter((file) => fs.existsSync(file));
 
 for (const file of scanFiles) {
@@ -137,10 +149,15 @@ for (const file of scanFiles) {
     );
   }
   if (isClientCopy(file)) {
-    const fundWord = PRODUCT_FUND_WORD.exec(visible);
+    const fundVisible = stripExternalUrls(
+      stripRedirectFromPaths(
+        stripDisclaimer(stripFences(stripThirdPartyCitationTitles(raw))),
+      ),
+    );
+    const fundWord = PRODUCT_FUND_WORD.exec(fundVisible);
     if (fundWord) {
       fail(
-        `${path.relative(root, file)}:${lineOf(visible, fundWord.index)} [product-fund-word] ${fundWord[0]}`,
+        `${path.relative(root, file)}:${lineOf(fundVisible, fundWord.index)} [product-fund-word] ${fundWord[0]}`,
       );
     }
   }

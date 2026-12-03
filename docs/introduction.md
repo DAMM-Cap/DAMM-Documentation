@@ -35,7 +35,7 @@ We offer four services:
 - **DeFi execution.** We integrate and build onchain products at lower cost. That can mean plugging in native onchain yield, or adapting TradFi strategies to DeFi.
 - **Research.** Quantitative research on markets and yields, built for real-world use.
 
-We deliver these with the components described in [Strategy vault software](./strategy-vault-software/index.mdx). Clients keep full self-custody. DAMM provides the technology; the client decides.
+We deliver these with the components described in [Strategy vault software](./strategy-vault-software/index.mdx). Clients keep full self-custody.
 
 Typical examples:
 

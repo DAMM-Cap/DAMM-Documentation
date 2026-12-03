@@ -85,7 +85,7 @@ already pinned to that vault's address.
   (`totalAssets`, `pricePerShare`, in the vault asset's decimals)
   plus a convenience `…Usd: Float` variant. Those names are the vault protocol's fields.
 - **Charge fields are basis points** (1e4 = 100%). `performanceFee` and
-  `managementFee` are the vault protocol's fields. This page does not state a charge.
+  `managementFee` are the vault protocol's fields.
 - **Time-series points** are `{x, y}` pairs (`x` = unix seconds, `y` nullable),
   ascending, **max 1000 points per field** (at time of writing). Window with
   `options: {startTimestamp, endTimestamp}`.

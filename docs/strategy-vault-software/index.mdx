@@ -8,7 +8,7 @@ sidebar_position: 1
 
 # Strategy vault software
 
-DAMM is systems-driven, and always will be. The **DAMM Toolkit** is the stack built to let a client deploy and run strategy software onchain. DAMM provides the technology; the client decides. Asset custody stays with the client.
+DAMM is systems-driven, and always will be. The **DAMM Toolkit** is the onchain stack the strategy vaults run on. The vaults already exist. Strategy-vault assets sit in the vault Safe, not in a DAMM wallet.
 
 The toolkit combines self-custody with the reach of DeFi, under strict security standards. We built some components in house. Others come from industry peers or were built with partners.
 
@@ -27,7 +27,7 @@ flowchart TB
 ```
 
 - The [Lagoon Deposit Module](./lagoon-deposit-module.md) handles deposits, redemptions and share accounting.
-- The vault **Safe** holds the assets. Its signers keep control. Signer control is a client decision.
+- The vault **Safe** holds the assets. Its signers keep control.
 - The [Zodiac Roles Module](./zodiac-roles-module.md) lets operators and bots act for the Safe, but only within scoped permissions.
 
 ## Vault structures
@@ -58,7 +58,7 @@ flowchart TB
 
 A vault can also deposit into another vault and receive its shares in return. For example, a higher-risk vault focused on long-tail assets could place part of its assets in a lower-risk stablecoin vault, for risk control or short-term liquidity.
 
-The software supports this. DAMMbtc, for example, can allocate into DAMMbtcAlgo, an internal execution vault. Any charge, if one is configured, is a software licence fee. The amount is not stated on this page.
+The software supports this. DAMMbtc, for example, can allocate into DAMMbtcAlgo, an internal execution vault. Any DAMM charge is defined in the terms as a software licence fee.
 
 ```mermaid
 flowchart TB

@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Modular Capabilities
 
-Strategy vaults add features through Safe-compatible modules. The modules are composable: a vault can use one, or combine several, depending on what it needs. DAMM provides the technology; the client decides.
+Strategy vaults add features through Safe-compatible modules. The modules are composable: a vault can use one, or combine several, depending on what it needs.
 
 | Capability | Module | What it does |
 |---|---|---|
