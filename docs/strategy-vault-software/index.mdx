@@ -1,0 +1,81 @@
+---
+id: strategy-vault-software
+title: Strategy vault software
+sidebar_label: Overview
+slug: /strategy-vault-software
+sidebar_position: 1
+---
+
+# Strategy vault software
+
+DAMM is systems-driven, and always will be. The **DAMM Toolkit** is the stack built to let a client deploy and run strategy software onchain. DAMM provides the technology; the client decides. Asset custody stays with the client.
+
+The toolkit combines self-custody with the reach of DeFi, under strict security standards. We built some components in house. Others come from industry peers or were built with partners.
+
+## How the pieces fit
+
+Every strategy vault has three layers: a vault that handles deposits and redemptions, Safes that hold the assets, and a permission layer that decides what operators can do.
+
+```mermaid
+flowchart TB
+  U["Users"] -- "deposit / redeem requests" --> V["Lagoon vault (ERC-7540)<br/>shares settled at NAV"]
+  V -- "settled assets" --> S["Vault Safe<br/>(multisig signers)"]
+  O["Operators and bots"] -- "only approved calls" --> R["Zodiac Roles<br/>scoped permissions"]
+  R -- "checked call" --> S
+  S -- "executes (assets stay in the Safe)" --> P["Approved DeFi protocols"]
+  class V accent
+```
+
+- The [Lagoon Deposit Module](./lagoon-deposit-module.md) handles deposits, redemptions and share accounting.
+- The vault **Safe** holds the assets. Its signers keep control. Signer control is a client decision.
+- The [Zodiac Roles Module](./zodiac-roles-module.md) lets operators and bots act for the Safe, but only within scoped permissions.
+
+## Vault structures
+
+Vaults can be structured in different ways to balance risk, isolate strategies and run several strategies at once.
+
+### Mother-child structures
+
+One Safe (the mother) can **own** several sub-Safes (the children). Each child runs its own strategy. This gives:
+
+- risk isolation between strategies;
+- a clear separation of responsibilities.
+
+```mermaid
+flowchart TB
+  M["Mother Safe"] -- owns --> C1["Child Safe 1"]
+  M -- owns --> C2["Child Safe 2"]
+  M -- owns --> C3["Child Safe 3"]
+  C1 -- executes --> S1["Strategy: market making"]
+  C2 -- executes --> S2["Strategy: lending / rates"]
+  C3 -- executes --> S3["Strategy: options / vol"]
+  class S1,S2,S3 accent
+```
+
+*The strategies shown are illustrative. In the Algo vaults today, each child Safe runs one isolated Uniswap LP pair.*
+
+### Vault-to-vault structures
+
+A vault can also deposit into another vault and receive its shares in return. For example, a higher-risk vault focused on long-tail assets could place part of its assets in a lower-risk stablecoin vault, for risk control or short-term liquidity.
+
+The software supports this. DAMMbtc, for example, can allocate into DAMMbtcAlgo, an internal execution vault. Any charge, if one is configured, is a software licence fee. The amount is not stated on this page.
+
+```mermaid
+flowchart TB
+  H["Higher-risk vault"] -- deposits --> SF["Stablecoin vault"]
+  H -- holds --> L["Long-tail assets"]
+  H -- holds --> LP["LP tokens"]
+  class SF accent
+```
+
+Mother-child and vault-to-vault structures can be combined to run several strategies at once.
+
+## Components
+
+The following pages cover each part of the DAMM Toolkit and how they connect:
+
+- [Lagoon Deposit Module](./lagoon-deposit-module.md): async deposits and redemptions, valuation and whitelisting.
+- [Zodiac Roles Module](./zodiac-roles-module.md): scoped permissions for operators and bots.
+- [Modular Capabilities](./modular-capabilities.md): the Safe modules a vault can combine.
+- [Cross-Chain Deployment](./cross-chain-deployment.mdx): one vault address across networks.
+- [Permission Helpers](./permission-helpers.md): DAMM's audited contracts that make Uniswap V4 work with Zodiac Roles.

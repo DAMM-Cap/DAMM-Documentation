@@ -8,10 +8,10 @@ import {VaultMeta} from '@site/src/components/IntegrationsMeta';
 
 # DAMMethAlgo: API access
 
-Fetch live and historical data for the **DAMM ETH Algo Fund** from the
-Lagoon API. It is an algorithmic, rule-based liquidity-provision fund. See
+Fetch live and historical state for the **DAMMethAlgo** vault from the
+Lagoon API. It is algorithmic, rule-based liquidity-provision software. See
 [Integrations](./index.mdx) for the endpoint, conventions, and response shapes shared
-by all funds.
+by the strategy vaults. Field names below are the vault protocol's fields.
 
 <VaultMeta
   items={[
@@ -23,19 +23,19 @@ by all funds.
     },
     {k: 'chainId', v: '1 · Ethereum'},
     {k: 'Asset', v: 'WETH (18 decimals)'},
-    {k: 'Curator', v: 'DAMM Capital'},
+
     {k: 'Access', v: 'Whitelist'},
   ]}
 />
 
-:::info Internal vehicle
+:::info Internal vault
 Anyone can read this data. DAMMethAlgo is a whitelist-gated internal execution
-fund and is not open to outside investors. To invest with DAMM, email
+vault and is not a separate product you open on your own. To use the strategy vault software, email
 [team@dammcap.finance](mailto:team@dammcap.finance) and see
 [How to deposit](../deposit/index.mdx).
 :::
 
-## 1. Core state, fees & APRs
+## 1. Core state
 
 ```bash
 curl -s -X POST https://api.lagoon.finance/query \
@@ -45,11 +45,10 @@ curl -s -X POST https://api.lagoon.finance/query \
 
 - **Monetary fields are dual**: raw on-chain `BigInt` (`totalAssets`,
   `pricePerShare`, where WETH has 18 decimals) plus a convenience `…Usd: Float`.
-  Track performance in the native series (`pricePerShare`), not the USD
-  variants.
-- **Fees are basis points** (1e4 = 100%). Current configuration:
-  `managementFee: 0`, `performanceFee: 0`, `protocolFee: 1000` = 10% (of
-  collected fees), no entry/exit fees.
+  Those names are the vault protocol's fields. Do not read `pricePerShare` as a figure to track as performance.
+- **Charge fields are basis points** (1e4 = 100%). `managementFee`,
+  `performanceFee` and `protocolFee` are the vault protocol's fields.
+  This page does not state a charge.
 - `weeklyApr.twrrNetApr` = time-weighted net APR; `linearNetApr` = simple.
   Both are already in percent (e.g. `4.99` = 4.99%).
   A `null` APR means insufficient recent settlement data for that window.
@@ -99,7 +98,6 @@ Aerodrome LP children on Base (v1.1). Lagoon's `composition` feed covers only
 part of this, recently about 40% of TVL, so `composition.totalValueInUsd` runs
 well below `state.totalAssetsUsd`.
 
-✅ Use `state.totalAssets` / `totalAssetsUsd` and `pricePerShare` for fund size
-and share price. ❌ Do **not** treat `composition` as a complete allocation
-picture for DAMMethAlgo.
+✅ Use `state.totalAssets` / `totalAssetsUsd`. ❌ Do **not** treat `composition` as a complete allocation
+picture for DAMMethAlgo. `pricePerShare` is the vault protocol's field.
 :::

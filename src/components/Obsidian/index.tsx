@@ -35,16 +35,16 @@ export function Eyebrow({children}: {children: React.ReactNode}) {
 /* Private-deposit notice. Used on every fund page, the funds index    */
 /* and every deposit guide. The only confirmed process: email first.   */
 /* ------------------------------------------------------------------ */
-export function DepositNotice({fund}: {fund?: string}) {
-  const subject = fund ? `?subject=${encodeURIComponent(`${fund} deposit`)}` : '';
+export function DepositNotice({product}: {product?: string}) {
+  const subject = product ? `?subject=${encodeURIComponent(`${product} deposit`)}` : '';
   return (
     <aside className={styles.notice} role="note" aria-label="Private deposits">
       <div className={styles.noticeHead}>
         <span className={styles.pixelOn} aria-hidden="true" />
-        <span>Private fund · email before you deposit</span>
+        <span>Private vault · email before you deposit</span>
       </div>
       <p className={styles.noticeBody}>
-        {fund ? <>Deposits into {fund} are private. </> : <>Deposits into DAMM funds are private. </>}
+        {product ? <>Deposits into {product} are private. </> : <>Deposits into these strategy vaults are private. </>}
         Before you deposit, email{' '}
         <a href={`mailto:team@dammcap.finance${subject}`}>team@dammcap.finance</a>. Only
         approved addresses can deposit or redeem, so a deposit sent without contacting us first
@@ -136,12 +136,12 @@ export function SettlementCycle() {
     {
       n: '02',
       t: 'Settlement',
-      d: 'DAMM updates the fund’s NAV. Every pending request is processed together at that same price.',
+      d: 'The vault NAV is updated at settlement. Every pending request is processed together at that same price.',
     },
     {
       n: '03',
       t: 'Claim',
-      d: 'Your shares are ready. Claim them, or leave them in the vault: they earn from settlement onward either way.',
+      d: 'Your shares are ready. Claim them, or leave them in the vault.',
     },
   ];
   return (
@@ -232,26 +232,26 @@ export const FUNDS: Fund[] = [
   {
     name: 'DAMMstable',
     unit: 'USD',
-    line: 'Market-neutral stablecoin yield across blue-chip DeFi protocols.',
+    line: 'Market-neutral stablecoin strategy software on blue-chip protocols.',
     meta: 'USD₮0 · Arbitrum',
     status: 'Live',
-    to: '/funds/dammstable-arbitrum',
+    to: '/strategies/dammstable-arbitrum',
   },
   {
     name: 'DAMMeth',
     unit: 'ETH',
-    line: 'Market-neutral yield engineered for long-term ETH accumulation.',
+    line: 'ETH-denominated strategy software. The client sets parameters and keeps control.',
     meta: 'ETH / WETH · Ethereum',
     status: 'Live',
-    to: '/funds/dammeth',
+    to: '/strategies/dammeth',
   },
   {
     name: 'DAMMbtc',
     unit: 'BTC',
-    line: 'Rule-based yield engineered for long-term BTC accumulation.',
+    line: 'Rule-based BTC strategy software. The client sets parameters and keeps control.',
     meta: 'WBTC · Ethereum',
     status: 'Live · deposits capped',
-    to: '/funds/dammbtc',
+    to: '/strategies/dammbtc',
   },
 ];
 

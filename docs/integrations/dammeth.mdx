@@ -8,9 +8,9 @@ import {VaultMeta} from '@site/src/components/IntegrationsMeta';
 
 # DAMMeth: API access
 
-Fetch live and historical data for the **DAMM Ethereum Fund** from the
+Fetch live and historical state for the **DAMMeth** vault from the
 Lagoon API. See [Integrations](./index.mdx) for the endpoint, conventions, and
-response shapes shared by all funds.
+response shapes shared by the strategy vaults. Field names below are the vault protocol's fields.
 
 <VaultMeta
   items={[
@@ -22,12 +22,11 @@ response shapes shared by all funds.
     },
     {k: 'chainId', v: '1 · Ethereum'},
     {k: 'Asset', v: 'WETH (18 decimals)'},
-    {k: 'Curator', v: 'DAMM Capital'},
+
     {k: 'Access', v: 'Private (whitelist)'},
     {
-      k: 'Invest',
-      v: 'app.lagoon.finance',
-      href: 'https://app.lagoon.finance/vault/1/0x3c63f3ce75dc83735745cf4e86b63414d95ee355',
+      k: 'Vault',
+      v: 'Open the vault',
     },
   ]}
 />
@@ -38,7 +37,7 @@ from the vault. Email [team@dammcap.finance](mailto:team@dammcap.finance)
 before you deposit, then follow the [DAMMeth deposit guide](../deposit/dammeth.mdx).
 :::
 
-## 1. Core state, fees & APRs
+## 1. Core state
 
 ```bash
 curl -s -X POST https://api.lagoon.finance/query \
@@ -48,11 +47,10 @@ curl -s -X POST https://api.lagoon.finance/query \
 
 - **Monetary fields are dual**: raw on-chain `BigInt` (`totalAssets`,
   `pricePerShare`, where WETH has 18 decimals) plus a convenience `…Usd: Float`.
-  DAMMeth is an ETH-denominated fund: track performance in the native series
-  (`pricePerShare`), not the USD variants.
-- **Fees are basis points** (1e4 = 100%). Current configuration:
-  `managementFee: 0`, `performanceFee: 1500` = 15%, `protocolFee: 750` = 7.5%
-  (of collected fees), no entry/exit fees.
+  Those names are the vault protocol's fields. Do not read `pricePerShare` as a figure to track as performance.
+- **Charge fields are basis points** (1e4 = 100%). `managementFee`,
+  `performanceFee` and `protocolFee` are the vault protocol's fields.
+  This page does not state a charge.
 - `weeklyApr.twrrNetApr` = time-weighted net APR; `linearNetApr` = simple.
   Both are already in percent (e.g. `4.99` = 4.99%).
   A `null` APR means insufficient recent settlement data for that window.

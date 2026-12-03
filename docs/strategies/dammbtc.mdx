@@ -1,0 +1,81 @@
+---
+id: dammbtc
+title: DAMMbtc
+sidebar_position: 4
+---
+
+import {VaultMeta} from '@site/src/components/IntegrationsMeta';
+import {DepositNotice} from '@site/src/components/Obsidian';
+
+# DAMMbtc
+
+Strategy vault software for a BTC-denominated strategy. The client deploys and runs it from their own wallet. DAMM provides the technology; the client decides. The software can deploy WBTC into rule-based, market-neutral strategies on Ethereum, and keeps BTC as the unit of account.
+
+<VaultMeta
+  items={[
+    {
+      k: 'Vault address',
+      v: '0x7ededf832b5c9d8afa8f7365936100581a6db756',
+      href: 'https://etherscan.io/address/0x7ededf832b5c9d8afa8f7365936100581a6db756',
+      copy: '0x7ededf832b5c9d8afa8f7365936100581a6db756',
+    },
+    {k: 'Chain', v: 'Ethereum (1)'},
+    {k: 'Asset', v: 'BTC · WBTC'},
+    {k: 'Status', v: 'Live · deposits capped'},
+    {
+      k: 'Vault',
+      v: 'Open the vault',
+      href: 'https://app.lagoon.finance/vault/1/0x7ededf832b5c9d8afa8f7365936100581a6db756',
+    },
+  ]}
+/>
+
+<DepositNotice product="DAMMbtc" />
+
+:::info Live, with new deposits capped
+DAMMbtc is live, and new deposits are capped. They are handled by request. Email [team@dammcap.finance](mailto:team@dammcap.finance?subject=DAMMbtc%20access%20request) to ask for access, and see the [DAMMbtc access guide](../deposit/dammbtc.mdx).
+:::
+
+## What the software does
+
+The client sets parameters and keeps control. The software does not promise a return.
+
+- **BTC-native accounting.** Activity is measured in BTC, not in USD.
+- **Rule-based, market-neutral execution.** Concentrated-liquidity market making between WBTC and liquid BTC-pegged tokens. No leverage, and no directional exposure beyond BTC itself.
+- **Mandate enforced onchain.** Onchain permission policies (Zodiac Roles) limit where the software can allocate. Capital can only flow into the pre-approved strategy set.
+- **Wrapped-asset risk.** BTC is not native to Ethereum. The vault holds BTC through wrapped tokens (such as WBTC and tBTC). That adds risk that ETH or USD vaults don't carry, including custodian or bridge failure and depegs.
+
+## Strategy
+
+DAMMbtc can allocate to the **DAMMbtcAlgo** execution vault. That vault runs rule-based concentrated liquidity between WBTC and tBTC on Uniswap (Ethereum mainnet), earning trading fees on the flow between them. Each liquidity position runs in its own isolated execution account.
+
+As the vault is used more, the mandate is designed to add carry trades against highly liquid, conservative assets on blue-chip protocols.
+
+Activity stays onchain and the assets stay self-custodied, so anyone can audit them. DAMM does not manage their assets.
+
+## Technical terms
+
+| Term | Value |
+|---|---|
+| Asset | WBTC (8 decimals) |
+| Structure | Async tokenized vault (ERC-7540) on Lagoon, with Safe smart accounts under Zodiac Roles policies |
+| Deposits | Capped, by request |
+| Redemptions | Request-based, settled asynchronously |
+| Access | Private: approved addresses only. Email [team@dammcap.finance](mailto:team@dammcap.finance) first |
+
+
+
+## How to get access
+
+1. Email [team@dammcap.finance](mailto:team@dammcap.finance?subject=DAMMbtc%20access%20request) to request access.
+2. Read the [DAMMbtc access guide](../deposit/dammbtc.mdx) for what happens next.
+
+**Open the vault.** Use the [vault interface](https://app.lagoon.finance/vault/1/0x7ededf832b5c9d8afa8f7365936100581a6db756) from your own wallet to see shares and any pending requests.
+
+## Read vault state
+
+Vault state is public and can be queried without an API key. It is served by Lagoon's GraphQL API, pinned to the vault address and chain above. Names in the samples, including `pricePerShare` and `totalAssets`, are the vault protocol's fields.
+
+- **[DAMMbtc API guide](../integrations/dammbtc.mdx).** Copy-paste queries for this vault. History is still short.
+- **[Integrations overview](../integrations/index.mdx).** Endpoint, conventions and response shapes shared by the strategy vaults.
+- **[Lagoon documentation](https://docs.lagoon.finance).** The vault layer itself: [deposit and redemption flows](https://docs.lagoon.finance/vault/deposit-and-withdraw-flows), [valuation](https://docs.lagoon.finance/vault/vault-valuation), [fees](https://docs.lagoon.finance/vault/fees) and [roles](https://docs.lagoon.finance/vault/roles-and-capacities).
