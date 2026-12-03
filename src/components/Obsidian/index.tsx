@@ -240,7 +240,7 @@ export const FUNDS: Fund[] = [
   {
     name: 'DAMMeth',
     unit: 'ETH',
-    line: 'ETH-denominated strategy software. The client sets parameters and keeps control.',
+    line: 'ETH-denominated strategy software.',
     meta: 'ETH / WETH · Ethereum',
     status: 'Live',
     to: '/strategies/dammeth',
@@ -248,7 +248,7 @@ export const FUNDS: Fund[] = [
   {
     name: 'DAMMbtc',
     unit: 'BTC',
-    line: 'Rule-based BTC strategy software. The client sets parameters and keeps control.',
+    line: 'Rule-based BTC strategy software.',
     meta: 'WBTC · Ethereum',
     status: 'Live · deposits capped',
     to: '/strategies/dammbtc',

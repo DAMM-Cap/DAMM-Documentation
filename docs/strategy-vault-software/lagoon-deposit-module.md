@@ -54,7 +54,7 @@ A vault can be open, or limited to approved addresses. DAMMstable, DAMMeth and D
 
 Lagoon's vault protocol can take its own protocol fee when a settlement runs. `protocolFee` in the API samples is Lagoon's field, not a DAMM charge.
 
-Any DAMM charge is defined in the terms as a software licence fee.
+Any DAMM charge is defined in [the terms](https://dammcap.finance/terms/) as a software licence fee.
 
 Lagoon v0.6 can also take a charge on entry or exit, from shares when a deposit or withdrawal settles. Older v0.5 vaults (DAMMstable, DAMMeth) can only add that through external contracts.
 

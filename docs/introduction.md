@@ -12,12 +12,12 @@ We don't predict markets. We engineer systems that adapt to them. Strategies are
 
 ## 1. Strategy vault software
 
-Algorithmic strategy software, self-custodial. The client sets parameters and keeps control. We build the software in house on the **DAMM Toolkit**. Three strategy vaults are live:
+Algorithmic strategy software, self-custodial. We build the software in house on the **DAMM Toolkit**. Three strategy vaults are live:
 
 | Strategy | Denomination | What the software does |
 |---|---|---|
-| [DAMMstable](./strategies/dammstable-arbitrum.mdx) | USD | Market-neutral software for USD stablecoins. The client sets parameters and keeps control. |
-| [DAMMeth](./strategies/dammeth.mdx) | ETH | Market-neutral software that accounts in ETH. The client sets parameters and keeps control. |
+| [DAMMstable](./strategies/dammstable-arbitrum.mdx) | USD | Market-neutral software for USD stablecoins. |
+| [DAMMeth](./strategies/dammeth.mdx) | ETH | Market-neutral software that accounts in ETH. |
 | [DAMMbtc](./strategies/dammbtc.mdx) | BTC | Rule-based software that accounts in BTC. Live, with new deposits capped. |
 
 BTC is not native to Ethereum. Any BTC strategy on Ethereum and its L2s holds wrapped BTC, which adds risk compared with ETH or USD strategies.

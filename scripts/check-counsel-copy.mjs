@@ -109,15 +109,83 @@ function stripExternalUrls(text) {
   return text.replace(/https?:\/\/(?!(?:www\.)?dammcap\.finance|docs\.dammcap\.finance)[^\s)]+/g, '');
 }
 
-// Citation titles on third-party links may contain "fund" (Chainalysis,
-// "Stolen Funds"). Drop those titles only for the product-fund-word check.
+const CHAINALYSIS_CITATION_TITLE = 'Crypto Hacking and Stolen Funds 2025';
+const CHAINALYSIS_CITATION_TITLES = new Set([
+  CHAINALYSIS_CITATION_TITLE,
+  `Chainalysis, ${CHAINALYSIS_CITATION_TITLE}`,
+]);
+
+// Product-fund-word exemption is a source-line citation, and only the
+// Chainalysis title. Other external link text is kept, so this fails:
+// [DAMMstable fund](https://example.com/fund)
 // Forbidden phrases such as "DAMM operates funds" and "asset manager" are
-// still matched against the full visible text, including citation titles.
+// matched against the full visible text, including link text, before this strip.
 function stripThirdPartyCitationTitles(text) {
-  return text.replace(
-    /\[([^\]]*)\]\((https?:\/\/(?!(?:www\.)?dammcap\.finance|docs\.dammcap\.finance)[^)\s]*)\)/g,
-    '[]($2)',
+  return text
+    .split('\n')
+    .map((line) => {
+      if (!/^\s*Source:/i.test(line)) return line;
+      return line.replace(
+        /\[([^\]]*)\]\((https?:\/\/(?!(?:www\.)?dammcap\.finance|docs\.dammcap\.finance)[^)\s]*)\)/g,
+        (match, title, url) =>
+          CHAINALYSIS_CITATION_TITLES.has(title) ? `[](${url})` : match,
+      );
+    })
+    .join('\n');
+}
+
+function visibleCopy(text) {
+  return stripExternalUrls(stripRedirectFromPaths(stripDisclaimer(stripFences(text))));
+}
+
+function fundVisibleCopy(text) {
+  return stripExternalUrls(
+    stripRedirectFromPaths(
+      stripDisclaimer(stripFences(stripThirdPartyCitationTitles(text))),
+    ),
   );
+}
+
+function assertCopyGateFixtures() {
+  const externalFundLink = 'See the [DAMMstable fund](https://example.com/fund).';
+  if (!PRODUCT_FUND_WORD.test(fundVisibleCopy(externalFundLink))) {
+    fail(
+      'copy gate regression: external link text "DAMMstable fund" must fail the product-fund-word check',
+    );
+  }
+
+  const chainalysisSource =
+    'Source: [Chainalysis, Crypto Hacking and Stolen Funds 2025](https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2025/).';
+  if (PRODUCT_FUND_WORD.test(fundVisibleCopy(chainalysisSource))) {
+    fail('copy gate regression: Chainalysis citation title on a source line must still pass');
+  }
+
+  const chainalysisTitle =
+    'Source: [Crypto Hacking and Stolen Funds 2025](https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2025/).';
+  if (PRODUCT_FUND_WORD.test(fundVisibleCopy(chainalysisTitle))) {
+    fail(
+      'copy gate regression: citation title "Crypto Hacking and Stolen Funds 2025" must still pass',
+    );
+  }
+
+  const otherSourceFund = 'Source: [DAMMstable fund](https://example.com/fund).';
+  if (!PRODUCT_FUND_WORD.test(fundVisibleCopy(otherSourceFund))) {
+    fail(
+      'copy gate regression: a source-line citation that is not the Chainalysis title must still fail',
+    );
+  }
+
+  const operatesRule = FORBIDDEN.find((rule) => rule.id === 'operates-funds');
+  const operatesLink = 'Read how [DAMM operates funds](https://example.com/operates).';
+  if (!operatesRule || !operatesRule.re.test(visibleCopy(operatesLink))) {
+    fail('copy gate regression: "DAMM operates funds" must still fail, including inside link text');
+  }
+
+  const managerRule = FORBIDDEN.find((rule) => rule.id === 'asset-manager');
+  const managerLink = 'They call it an [asset manager](https://example.com/manager).';
+  if (!managerRule || !managerRule.re.test(visibleCopy(managerLink))) {
+    fail('copy gate regression: "asset manager" must still fail, including inside link text');
+  }
 }
 
 function lineOf(text, index) {
@@ -140,7 +208,7 @@ const scanFiles = [
 
 for (const file of scanFiles) {
   const raw = fs.readFileSync(file, 'utf8');
-  const visible = stripExternalUrls(stripRedirectFromPaths(stripDisclaimer(stripFences(raw))));
+  const visible = visibleCopy(raw);
   for (const rule of FORBIDDEN) {
     const match = rule.re.exec(visible);
     if (!match) continue;
@@ -149,11 +217,7 @@ for (const file of scanFiles) {
     );
   }
   if (isClientCopy(file)) {
-    const fundVisible = stripExternalUrls(
-      stripRedirectFromPaths(
-        stripDisclaimer(stripFences(stripThirdPartyCitationTitles(raw))),
-      ),
-    );
+    const fundVisible = fundVisibleCopy(raw);
     const fundWord = PRODUCT_FUND_WORD.exec(fundVisible);
     if (fundWord) {
       fail(
@@ -227,6 +291,8 @@ if (fs.existsSync(imgDir)) {
     }
   }
 }
+
+assertCopyGateFixtures();
 
 if (failures.length > 0) {
   console.error(`counsel copy check failed (${failures.length}):`);
