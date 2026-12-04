@@ -1,0 +1,34 @@
+---
+id: strategies
+title: Strategies
+slug: /strategies
+sidebar_position: 1
+---
+
+import {FundGrid} from '@site/src/components/Obsidian';
+
+# Strategies
+
+The strategy vaults already exist. They use [Lagoon](https://docs.lagoon.finance/overview/readme) and Safe smart accounts. Calls the software can make are limited by onchain permission policies ([Zodiac Roles](../strategy-vault-software/zodiac-roles-module.md)). Vault shares are ERC-20 tokens. Entry and exit are requests that settle asynchronously.
+
+
+<FundGrid cta="Strategy page" />
+
+## At a glance
+
+| Strategy | Asset | Chain | What the software does |
+|---|---|---|---|
+| [DAMMstable](./dammstable-arbitrum.mdx) | USD₮0 | Arbitrum | Market-neutral stablecoin software: lending, liquidity provision, fixed yield |
+| [DAMMeth](./dammeth.mdx) | ETH / WETH | Ethereum | Market-neutral ETH software: liquidity provision, lending, fixed yield, staking |
+| [DAMMbtc](./dammbtc.mdx) | WBTC | Ethereum | BTC-native software: rule-based concentrated liquidity on BTC pairs (deposits capped) |
+
+:::note Execution vaults
+Two internal vaults, DAMMethAlgo and DAMMbtcAlgo, run algorithmic strategies that the strategy vaults can allocate into. They are not a separate product you open on your own. Their onchain data is public like everything else; see [Integrations](../integrations/index.mdx).
+:::
+
+## Where to find what
+
+- **What the software does, and the vault address.** Each strategy page in this section.
+- **Vault state for your product.** [Integrations](../integrations/index.mdx): copy-paste API guides per vault. Field names in those samples are the vault protocol's fields.
+- **How the vault layer works** (async deposits and redemptions, valuation, roles). [Lagoon Deposit Module](../strategy-vault-software/lagoon-deposit-module.md) and [Lagoon's documentation](https://docs.lagoon.finance).
+- **How the execution stack works.** [Strategy vault software](../strategy-vault-software/index.mdx).

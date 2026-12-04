@@ -1,0 +1,69 @@
+---
+id: dammeth
+title: DAMMeth
+sidebar_position: 3
+---
+
+import {VaultMeta} from '@site/src/components/IntegrationsMeta';
+
+# DAMMeth
+
+Strategy vault software for a market-neutral, ETH-denominated strategy. The vault already exists. It combines DAMM's market-making models with diversified strategies on battle-tested DeFi protocols. Accounting is in ETH.
+
+<VaultMeta
+  items={[
+    {
+      k: 'Vault address',
+      v: '0x3c63f3ce75dc83735745cf4e86b63414d95ee355',
+      href: 'https://etherscan.io/address/0x3c63f3ce75dc83735745cf4e86b63414d95ee355',
+      copy: '0x3c63f3ce75dc83735745cf4e86b63414d95ee355',
+    },
+    {k: 'Chain', v: 'Ethereum (1)'},
+    {k: 'Asset', v: 'ETH / WETH'},
+    {k: 'Access', v: 'Private'},
+    {
+      k: 'Vault',
+      v: 'Open the vault',
+      href: 'https://app.lagoon.finance/vault/1/0x3c63f3ce75dc83735745cf4e86b63414d95ee355',
+    },
+  ]}
+/>
+
+## What the software does
+
+The software treats ETH as the unit of account. It does not promise a return.
+
+- **ETH-native accounting.** Activity is measured in ETH, not in USD.
+- **Market-neutral.** Correlated-pair strategies and delta-neutral positions. No directional exposure beyond ETH itself.
+- **Protocol filter.** Blue-chip protocols only. Onchain permission policies ([Zodiac Roles](../strategy-vault-software/zodiac-roles-module.md)) limit every call the software can make.
+- **Diversification.** Exposure is spread across protocols and position types.
+
+## Strategy
+
+The software can spread activity across ETH-denominated yield sources. It is built to stay market-neutral.
+
+- **Algorithmic liquidity provision** on correlated LST/ETH pairs (such as wstETH, rETH and cbETH against WETH) on DEXs such as Uniswap, run by proprietary models.
+- **Overcollateralized lending** on trusted onchain credit markets.
+- **Collateralized borrowing.** The software may borrow stablecoins against staked-ETH collateral on blue-chip money markets such as Spark, with conservative health factors enforced by onchain permissions.
+- **Fixed yield**, using zero-coupon bonds and fixed-rate protocols.
+- **LST and LRT arbitrage**, including redemption-based opportunities.
+- **Liquid staking** for extra ETH-native yield.
+
+Allocation follows the software's rules. Algorithmic tooling watches yield spreads, protocol risk and onchain conditions. Activity stays onchain and the assets stay self-custodied, so anyone can audit them. DAMM does not manage their assets.
+
+## Technical terms
+
+| Term | Value |
+|---|---|
+| Asset | WETH (18 decimals) |
+| Structure | Async tokenized vault (ERC-7540) on Lagoon, with Safe smart accounts under Zodiac Roles policies |
+| Deposits and redemptions | Request-based, settled asynchronously |
+| Access | Private: approved addresses only |
+
+## Read vault state
+
+Vault state is public and can be queried without an API key. It is served by Lagoon's GraphQL API, pinned to the vault address and chain above. Names in the samples, including `pricePerShare` and `totalAssets`, are the vault protocol's fields.
+
+- **[DAMMeth API guide](../integrations/dammeth.mdx).** Copy-paste queries for this vault (current state, history, transactions).
+- **[Integrations overview](../integrations/index.mdx).** Endpoint, conventions and response shapes shared by the strategy vaults.
+- **[Lagoon documentation](https://docs.lagoon.finance).** The vault layer itself: [deposit and redemption flows](https://docs.lagoon.finance/vault/deposit-and-withdraw-flows), [valuation](https://docs.lagoon.finance/vault/vault-valuation), [fees](https://docs.lagoon.finance/vault/fees) and [roles](https://docs.lagoon.finance/vault/roles-and-capacities).

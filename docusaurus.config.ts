@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import {themes as prismThemes} from 'prism-react-renderer';
+import type {Options as ClientRedirectsOptions} from '@docusaurus/plugin-client-redirects';
 import type {Config, Plugin} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
@@ -45,7 +46,7 @@ const obsidianPrism = {
 
 const config: Config = {
   title: 'DAMM Capital Docs',
-  tagline: 'The financial and technical arm for institutions adopting DeFi.',
+  tagline: 'Quantitative DeFi technology provider.',
   favicon: 'img/favicon.ico',
 
   url: 'https://docs.dammcap.finance',
@@ -63,7 +64,41 @@ const config: Config = {
     mermaid: true,
   },
   themes: ['@docusaurus/theme-mermaid'],
-  plugins: [staticVideosPlugin],
+  plugins: [
+    staticVideosPlugin,
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/funds', to: '/strategies'},
+          {from: '/funds/dammstable-arbitrum', to: '/strategies/dammstable-arbitrum'},
+          {from: '/funds/dammeth', to: '/strategies/dammeth'},
+          {from: '/funds/dammbtc', to: '/strategies/dammbtc'},
+          {from: '/funds-architecture', to: '/strategy-vault-software'},
+          {
+            from: '/funds-architecture/lagoon-deposit-module',
+            to: '/strategy-vault-software/lagoon-deposit-module',
+          },
+          {
+            from: '/funds-architecture/zodiac-roles-module',
+            to: '/strategy-vault-software/zodiac-roles-module',
+          },
+          {
+            from: '/funds-architecture/modular-capabilities',
+            to: '/strategy-vault-software/modular-capabilities',
+          },
+          {
+            from: '/funds-architecture/cross-chain-deployment',
+            to: '/strategy-vault-software/cross-chain-deployment',
+          },
+          {
+            from: '/funds-architecture/permission-helpers',
+            to: '/strategy-vault-software/permission-helpers',
+          },
+        ],
+      } satisfies ClientRedirectsOptions,
+    ],
+  ],
 
   // Newsreader italic is used only for math and formula annotations.
   stylesheets: [
@@ -108,8 +143,7 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
-        {to: '/funds', label: 'Funds', position: 'left'},
-        {to: '/deposit', label: 'How to deposit', position: 'left'},
+        {to: '/strategies', label: 'Strategies', position: 'left'},
         {to: '/integrations', label: 'API', position: 'left'},
         {
           href: 'https://dammcap.finance/research',
@@ -127,12 +161,11 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: 'Funds',
+          title: 'Strategies',
           items: [
-            {label: 'DAMMstable', to: '/funds/dammstable-arbitrum'},
-            {label: 'DAMMeth', to: '/funds/dammeth'},
-            {label: 'DAMMbtc', to: '/funds/dammbtc'},
-            {label: 'How to deposit', to: '/deposit'},
+            {label: 'DAMMstable', to: '/strategies/dammstable-arbitrum'},
+            {label: 'DAMMeth', to: '/strategies/dammeth'},
+            {label: 'DAMMbtc', to: '/strategies/dammbtc'},
           ],
         },
         {
@@ -153,7 +186,8 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} DAMM Labs. Quantitative digital asset management.`,
+      copyright:
+        "DAMM Capital provides software and technology services only. It does not hold client assets, provide investment advice or manage investments on behalf of third parties. Use of the software is at the client's sole discretion and risk.",
     },
     prism: {
       theme: prismThemes.github,
@@ -169,6 +203,17 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.ts'),
+          // Unpublished. These files stay in the repo but are not compiled
+          // into routes or the client bundle.
+          exclude: [
+            '**/_*.{js,jsx,ts,tsx,md,mdx}',
+            '**/_*/**',
+            '**/*.test.{js,jsx,ts,tsx}',
+            '**/__tests__/**',
+            'deposit/*.{md,mdx}',
+            'deposit/**',
+            'about-the-team.md',
+          ],
         },
         blog: false,
         theme: {

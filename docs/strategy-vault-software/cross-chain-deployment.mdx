@@ -1,0 +1,28 @@
+---
+id: cross-chain-deployment
+title: Cross-Chain Deployment
+sidebar_position: 5
+---
+
+# Cross-Chain Deployment
+
+Strategy vaults use Safe's native multi-chain infrastructure to work across networks. With deterministic deployment, a vault can launch on several blockchains at once and keep **the same address on each**. That is software deployment.
+
+```mermaid
+flowchart TB
+  D["Safe deployer"] -- "deploy vault" --> E["Ethereum"]
+  D -- "deploy vault" --> PG["Polygon"]
+  D -- "deploy vault" --> A["Arbitrum"]
+  E -- "0xabc…" --> FE["Vault on Ethereum"]
+  PG -- "0xabc…" --> FP["Vault on Polygon"]
+  A -- "0xabc…" --> FA["Vault on Arbitrum"]
+  class FE,FP,FA accent
+```
+
+*The networks and the `0xabc…` address above are an example.*
+
+Combined with bridges, this design enables:
+
+- the same vault address on each network;
+- flexible deployment of capital by whoever configures the vault;
+- a path to coordinate positions across chains as more networks are added.
