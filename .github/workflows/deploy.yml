@@ -1,34 +1,42 @@
+# Temporary maintenance publish.
+#
+# Push to main uploads only the maintenance page as the Pages artifact.
+# This job does not run `yarn build` and does not upload `build/`, so the
+# docs site cannot be published by mistake.
+#
+# Restoring the docs site means reverting this workflow change. A push to
+# main then publishes the normal Docusaurus build.
+#
+# Do not add a CNAME file. The custom domain is set in repo Pages settings.
+
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches:
       - main
-    # Review gh actions docs if you want to further define triggers, paths, etc
-    # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#on
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Assemble maintenance page
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 18
-          cache: yarn
 
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - name: Build website
-        run: yarn build
+      - name: Assemble maintenance artifact
+        run: |
+          # Temporary: publish only the maintenance page.
+          # Restoring the docs site means reverting this workflow change.
+          mkdir -p _site
+          cp maintenance/index.html _site/index.html
+          cp maintenance/index.html _site/404.html
+          cp maintenance/robots.txt _site/robots.txt
+          : > _site/.nojekyll
 
-      - name: Upload Build Artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build
+          path: _site
 
   deploy:
     name: Deploy to GitHub Pages
