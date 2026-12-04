@@ -5,7 +5,6 @@ sidebar_position: 3
 ---
 
 import {VaultMeta} from '@site/src/components/IntegrationsMeta';
-import {DepositNotice} from '@site/src/components/Obsidian';
 
 # DAMMeth
 
@@ -21,7 +20,7 @@ Strategy vault software for a market-neutral, ETH-denominated strategy. The vaul
     },
     {k: 'Chain', v: 'Ethereum (1)'},
     {k: 'Asset', v: 'ETH / WETH'},
-    {k: 'Access', v: 'Private · email first'},
+    {k: 'Access', v: 'Private'},
     {
       k: 'Vault',
       v: 'Open the vault',
@@ -29,8 +28,6 @@ Strategy vault software for a market-neutral, ETH-denominated strategy. The vaul
     },
   ]}
 />
-
-<DepositNotice product="DAMMeth" />
 
 ## What the software does
 
@@ -61,14 +58,7 @@ Allocation follows the software's rules. Algorithmic tooling watches yield sprea
 | Asset | WETH (18 decimals) |
 | Structure | Async tokenized vault (ERC-7540) on Lagoon, with Safe smart accounts under Zodiac Roles policies |
 | Deposits and redemptions | Request-based, settled asynchronously |
-| Access | Private: approved addresses only. Email [team@dammcap.finance](mailto:team@dammcap.finance) first |
-
-## How to deposit
-
-1. Email [team@dammcap.finance](mailto:team@dammcap.finance?subject=DAMMeth%20deposit) before you deposit.
-2. Follow the [DAMMeth deposit guide](../deposit/dammeth.mdx). It covers the request, settlement and claim steps, and how to redeem.
-
-**Open the vault.** Use the [vault interface](https://app.lagoon.finance/vault/1/0x3c63f3ce75dc83735745cf4e86b63414d95ee355) from your own wallet to see shares and any pending requests.
+| Access | Private: approved addresses only |
 
 ## Read vault state
 

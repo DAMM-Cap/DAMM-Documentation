@@ -144,7 +144,6 @@ const config: Config = {
           label: 'Docs',
         },
         {to: '/strategies', label: 'Strategies', position: 'left'},
-        {to: '/deposit', label: 'How to deposit', position: 'left'},
         {to: '/integrations', label: 'API', position: 'left'},
         {
           href: 'https://dammcap.finance/research',
@@ -167,7 +166,6 @@ const config: Config = {
             {label: 'DAMMstable', to: '/strategies/dammstable-arbitrum'},
             {label: 'DAMMeth', to: '/strategies/dammeth'},
             {label: 'DAMMbtc', to: '/strategies/dammbtc'},
-            {label: 'How to deposit', to: '/deposit'},
           ],
         },
         {
@@ -205,6 +203,16 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.ts'),
+          // Unpublished. These files stay in the repo but are not compiled
+          // into routes or the client bundle.
+          exclude: [
+            '**/_*.{js,jsx,ts,tsx,md,mdx}',
+            '**/_*/**',
+            '**/*.test.{js,jsx,ts,tsx}',
+            '**/__tests__/**',
+            'deposit/*.{md,mdx}',
+            'deposit/**',
+          ],
         },
         blog: false,
         theme: {

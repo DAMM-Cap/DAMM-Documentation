@@ -14,12 +14,6 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'How to deposit',
-      link: {type: 'doc', id: 'deposit/deposit'},
-      items: ['deposit/dammstable', 'deposit/dammeth', 'deposit/dammbtc'],
-    },
-    {
-      type: 'category',
       label: 'Integrations (API)',
       link: {type: 'doc', id: 'integrations/integrations'},
       items: [

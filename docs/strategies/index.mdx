@@ -5,13 +5,12 @@ slug: /strategies
 sidebar_position: 1
 ---
 
-import {DepositNotice, FundGrid} from '@site/src/components/Obsidian';
+import {FundGrid} from '@site/src/components/Obsidian';
 
 # Strategies
 
 The strategy vaults already exist. They use [Lagoon](https://docs.lagoon.finance/overview/readme) and Safe smart accounts. Calls the software can make are limited by onchain permission policies ([Zodiac Roles](../strategy-vault-software/zodiac-roles-module.md)). Vault shares are ERC-20 tokens. Entry and exit are requests that settle asynchronously.
 
-<DepositNotice />
 
 <FundGrid cta="Strategy page" />
 
@@ -23,10 +22,6 @@ The strategy vaults already exist. They use [Lagoon](https://docs.lagoon.finance
 | [DAMMeth](./dammeth.mdx) | ETH / WETH | Ethereum | Market-neutral ETH software: liquidity provision, lending, fixed yield, staking |
 | [DAMMbtc](./dammbtc.mdx) | WBTC | Ethereum | BTC-native software: rule-based concentrated liquidity on BTC pairs (deposits capped) |
 
-## Who can deposit
-
-Anyone can read vault state. Only approved wallet addresses can deposit or redeem: all three vaults run in Lagoon's whitelist mode. To get started, email [team@dammcap.finance](mailto:team@dammcap.finance) **before** you send anything. Then follow the [How to deposit](../deposit/index.mdx) guide for that vault.
-
 :::note Execution vaults
 Two internal vaults, DAMMethAlgo and DAMMbtcAlgo, run algorithmic strategies that the strategy vaults can allocate into. They are not a separate product you open on your own. Their onchain data is public like everything else; see [Integrations](../integrations/index.mdx).
 :::
@@ -34,7 +29,6 @@ Two internal vaults, DAMMethAlgo and DAMMbtcAlgo, run algorithmic strategies tha
 ## Where to find what
 
 - **What the software does, and the vault address.** Each strategy page in this section.
-- **How to deposit and redeem.** [How to deposit](../deposit/index.mdx), with a step-by-step guide per vault.
 - **Vault state for your product.** [Integrations](../integrations/index.mdx): copy-paste API guides per vault. Field names in those samples are the vault protocol's fields.
 - **How the vault layer works** (async deposits and redemptions, valuation, roles). [Lagoon Deposit Module](../strategy-vault-software/lagoon-deposit-module.md) and [Lagoon's documentation](https://docs.lagoon.finance).
 - **How the execution stack works.** [Strategy vault software](../strategy-vault-software/index.mdx).

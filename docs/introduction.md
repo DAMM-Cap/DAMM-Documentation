@@ -22,7 +22,7 @@ Algorithmic strategy software, self-custodial. We build the software in house on
 
 BTC is not native to Ethereum. Any BTC strategy on Ethereum and its L2s holds wrapped BTC, which adds risk compared with ETH or USD strategies.
 
-Access is private. Email [team@dammcap.finance](mailto:team@dammcap.finance) before you use the software. Details are in [Strategies](./strategies/index.mdx) and [How to deposit](./deposit/index.mdx).
+Access is private. Details are in [Strategies](./strategies/index.mdx).
 
 ## 2. DeFi as a Service (DaaS)
 

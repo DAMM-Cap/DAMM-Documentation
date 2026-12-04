@@ -10,7 +10,6 @@ The **Lagoon Deposit Module**, built by [Lagoon Finance](https://docs.lagoon.fin
 
 ERC-4626 defines a standard interface for tokenized vaults. **ERC-7540 adds asynchronous deposits and withdrawals**: a user's request is separate from its settlement. That lets a vault process entries and exits in batches. The result is simpler operations, fairer settlement pricing, and better protection against front-running and mispricing in volatile markets.
 
-For a plain-language, step-by-step version for depositors, see [How to deposit](../deposit/index.mdx).
 
 ## Asynchronous deposits and withdrawals
 
@@ -48,7 +47,7 @@ A Lagoon vault can restrict who may enter and exit through an **address whitelis
 - **Composability preserved.** The restriction applies only to entering and leaving the vault. Once minted, shares are fully transferable and tradable by any address, so they stay composable across DeFi.
 - **Configurable.** A vault can run with or without a whitelist. It can be fully public, or limited to a private set of addresses.
 
-A vault can be open, or limited to approved addresses. DAMMstable, DAMMeth and DAMMbtc currently run in whitelist mode. To be approved, email [team@dammcap.finance](mailto:team@dammcap.finance) before you deposit.
+A vault can be open, or limited to approved addresses. DAMMstable, DAMMeth and DAMMbtc currently run in whitelist mode.
 
 ## Charges
 

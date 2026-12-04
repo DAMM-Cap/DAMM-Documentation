@@ -5,7 +5,6 @@ sidebar_position: 4
 ---
 
 import {VaultMeta} from '@site/src/components/IntegrationsMeta';
-import {DepositNotice} from '@site/src/components/Obsidian';
 
 # DAMMbtc
 
@@ -30,11 +29,6 @@ Strategy vault software for a BTC-denominated strategy. The vault already exists
   ]}
 />
 
-<DepositNotice product="DAMMbtc" />
-
-:::info Live, with new deposits capped
-DAMMbtc is live, and new deposits are capped. They are handled by request. Email [team@dammcap.finance](mailto:team@dammcap.finance?subject=DAMMbtc%20access%20request) to ask for access, and see the [DAMMbtc access guide](../deposit/dammbtc.mdx).
-:::
 
 ## What the software does
 
@@ -61,14 +55,8 @@ Activity stays onchain and the assets stay self-custodied, so anyone can audit t
 | Structure | Async tokenized vault (ERC-7540) on Lagoon, with Safe smart accounts under Zodiac Roles policies |
 | Deposits | Capped, by request |
 | Redemptions | Request-based, settled asynchronously |
-| Access | Private: approved addresses only. Email [team@dammcap.finance](mailto:team@dammcap.finance) first |
+| Access | Private: approved addresses only |
 
-## How to get access
-
-1. Email [team@dammcap.finance](mailto:team@dammcap.finance?subject=DAMMbtc%20access%20request) to request access.
-2. Read the [DAMMbtc access guide](../deposit/dammbtc.mdx) for what happens next.
-
-**Open the vault.** Use the [vault interface](https://app.lagoon.finance/vault/1/0x7ededf832b5c9d8afa8f7365936100581a6db756) from your own wallet to see shares and any pending requests.
 
 ## Read vault state
 

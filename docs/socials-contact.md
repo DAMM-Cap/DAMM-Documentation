@@ -6,7 +6,7 @@ sidebar_position: 11
 
 # Socials & Contact
 
-The fastest way to reach us is email. Write to [team@dammcap.finance](mailto:team@dammcap.finance) for strategy-vault access, deposits, partnerships or anything else.
+The fastest way to reach us is email. Write to [team@dammcap.finance](mailto:team@dammcap.finance) for partnerships or anything else.
 
 | Channel | Link |
 |---|---|
@@ -16,6 +16,3 @@ The fastest way to reach us is email. Write to [team@dammcap.finance](mailto:tea
 | LinkedIn | [linkedin.com/company/damm-capital](https://www.linkedin.com/company/damm-capital) |
 | GitHub | [github.com/DAMM-Cap](https://github.com/DAMM-Cap) |
 
-:::info Using a strategy vault?
-Email [team@dammcap.finance](mailto:team@dammcap.finance) before you deposit. Access is private. See [How to deposit](./deposit/index.mdx).
-:::
