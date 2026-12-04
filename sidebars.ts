@@ -37,7 +37,6 @@ const sidebars: SidebarsConfig = {
       ],
     },
     {type: 'doc', id: 'security', label: 'Security'},
-    {type: 'doc', id: 'about-the-team', label: 'About the Team'},
     {type: 'doc', id: 'media-kit', label: 'Media Kit'},
     {type: 'doc', id: 'socials-contact', label: 'Socials & Contact'},
   ],

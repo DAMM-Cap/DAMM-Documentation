@@ -212,6 +212,7 @@ const config: Config = {
             '**/__tests__/**',
             'deposit/*.{md,mdx}',
             'deposit/**',
+            'about-the-team.md',
           ],
         },
         blog: false,

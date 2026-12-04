@@ -6,7 +6,7 @@ sidebar_position: 9
 
 # About the Team
 
-DAMM started in 2021, when brothers **Pablo Baiocchi** and **Bautista Baiocchi Lora** set up a Uniswap v3 quant shop. They needed to protect dollars from their family's agricultural business in Argentina against inflation, so they built liquidity strategies and ran them with their own money.
+DAMM started in 2021, when two brothers set up a Uniswap v3 quant shop. They needed to protect dollars from their family's agricultural business in Argentina against inflation, so they built liquidity strategies and ran them with their own money.
 
 The models that worked became strategy vault software. The infrastructure built to run them safely became DeFi as a Service. In 2025, **Juan Samitier** joined as co-founder and Head of Strategy. He brought treasury and financial-engineering experience and led the shift from a quant shop to a DeFi technology firm: same engine, two verticals.
 

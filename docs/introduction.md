@@ -31,7 +31,7 @@ DAMM also provides execution technology for institutions and clients that want D
 We offer four services:
 
 - **Liquidity tooling.** Market making on DEXs or CEXs. Always non-custodial, driven by mathematical models.
-- **Curation.** Money-market creation for institutions on platforms like Morpho, with proven models and infrastructure. DAMM is an official Morpho curator.
+- **Curation.** Money-market creation for institutions on platforms like Morpho, with proven models and infrastructure. [DAMM is an official Morpho curator](https://app.morpho.org/curator/damm-capital).
 - **DeFi execution.** We integrate and build onchain products at lower cost. That can mean plugging in native onchain yield, or adapting TradFi strategies to DeFi.
 - **Research.** Quantitative research on markets and yields, built for real-world use.
 
