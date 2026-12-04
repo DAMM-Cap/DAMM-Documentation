@@ -22,7 +22,7 @@ Algorithmic strategy software, self-custodial. We build the software in house on
 
 BTC is not native to Ethereum. Any BTC strategy on Ethereum and its L2s holds wrapped BTC, which adds risk compared with ETH or USD strategies.
 
-Access is private. Details are in [Strategies](./strategies/index.mdx).
+Details are in [Strategies](./strategies/index.mdx).
 
 ## 2. DeFi as a Service (DaaS)
 
@@ -31,7 +31,7 @@ DAMM also provides execution technology for institutions and clients that want D
 We offer four services:
 
 - **Liquidity tooling.** Market making on DEXs or CEXs. Always non-custodial, driven by mathematical models.
-- **Curation.** Money-market creation for institutions, with proven models and infrastructure.
+- **Curation.** Money-market creation for institutions on platforms like Morpho, with proven models and infrastructure. DAMM is an official Morpho curator.
 - **DeFi execution.** We integrate and build onchain products at lower cost. That can mean plugging in native onchain yield, or adapting TradFi strategies to DeFi.
 - **Research.** Quantitative research on markets and yields, built for real-world use.
 
