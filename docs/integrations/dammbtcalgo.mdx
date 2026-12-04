@@ -28,13 +28,10 @@ by the strategy vaults. Field names below are the vault protocol's fields.
   ]}
 />
 
-:::info Not a separate product
+::::info Not a separate product
 DAMMbtcAlgo is whitelist-gated and currently admits **only the
-[DAMMbtc](./dammbtc.mdx) vault** as a depositor. To use DAMMbtc, email
-[team@dammcap.finance](mailto:team@dammcap.finance) and see the
-[DAMMbtc access guide](../deposit/dammbtc.mdx). Its data remains fully readable via the API.
-
-:::
+[DAMMbtc](./dammbtc.mdx) vault**. Its data remains fully readable via the API.
+::::
 
 ## 1. Core state
 
@@ -72,9 +69,8 @@ to several weeks), so check the last point's `x` for the NAV's age.
 
 ## 3. Transaction / event history
 
-Every indexed event: deposits, redeem requests, settlements, fees taken and
-rate updates. Filter with suffix operators (`_eq`, `_in`, `_gte`, …);
-paginate with `first` + `skip`.
+Indexed events include settlements, fees taken and rate updates. Filter with
+suffix operators (`_eq`, `_in`, `_gte`, …); paginate with `first` + `skip`.
 
 ```bash
 curl -s -X POST https://api.lagoon.finance/query \
@@ -82,10 +78,5 @@ curl -s -X POST https://api.lagoon.finance/query \
   -d '{"query":"{ transactions(first:10, skip:0, orderBy:timestamp, orderDirection:desc, where:{ vault_in:[\"0x9c414834a4a85aa15ec461edcd8cc9dd8ec979b9\"], chainId_eq:1 }) { pageInfo { totalCount } items { type timestamp hash blockNumber } } }"}'
 ```
 
-- Useful `where` filters: `type_in: [Deposit, SettleDeposit, FeeTaken,
-  RedeemRequest]`, `timestamp_gte`, `owner_in`, `controller_in`.
-- A depositor's money leaves their wallet at `DepositRequest`; the `Deposit`
-  event fires later, at claim time. Date flows from `DepositRequest`.
-- A redeem's share burn appears as a `Transfer` to the vault's pending silo
-  (`0x9b326b6d89b93aad46b5e998c300b458924469f9`), not to a third-party
-  counterparty.
+- Useful `where` filters: `type_in: [FeeTaken]`, `timestamp_gte`, `owner_in`,
+  `controller_in`.
